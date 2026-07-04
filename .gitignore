@@ -1,0 +1,13 @@
+/.idea
+/compiled_models
+/src/cut-pipeline/.idea
+/.venv1
+/data
+/checkpoints/landmine_synth2real_cut/web
+src/models/runs
+src/models/models/faster_cnn_DONT_USE/
+src/models/models/yolo/runs/detect/val-2/
+src/models/models/yolo/runs/detect/val/
+src/cut-pipeline/eval_real/
+/blenderproc_pipeline/output
+/blenderproc_pipeline/__pycache__
