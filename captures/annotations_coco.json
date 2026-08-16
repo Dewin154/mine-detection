@@ -1,0 +1,98 @@
+{
+  "info": {
+    "description": "Synthetic mine detection dataset",
+    "version": "1.0"
+  },
+  "licenses": [],
+  "images": [
+    {
+      "id": 1,
+      "file_name": "StaticMeshActor_UAID_E0D55E495BCE99F802_1728220311_000.png",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "id": 2,
+      "file_name": "StaticMeshActor_UAID_E0D55E495BCE99F802_1728220311_090.png",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "id": 3,
+      "file_name": "StaticMeshActor_UAID_E0D55E495BCE99F802_1728220311_180.png",
+      "width": 640,
+      "height": 480
+    },
+    {
+      "id": 4,
+      "file_name": "StaticMeshActor_UAID_E0D55E495BCE99F802_1728220311_270.png",
+      "width": 640,
+      "height": 480
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        284,
+        219,
+        72,
+        43
+      ],
+      "area": 3096,
+      "iscrowd": 0,
+      "segmentation": []
+    },
+    {
+      "id": 2,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        284,
+        219,
+        72,
+        43
+      ],
+      "area": 3096,
+      "iscrowd": 0,
+      "segmentation": []
+    },
+    {
+      "id": 3,
+      "image_id": 3,
+      "category_id": 1,
+      "bbox": [
+        284,
+        219,
+        72,
+        43
+      ],
+      "area": 3096,
+      "iscrowd": 0,
+      "segmentation": []
+    },
+    {
+      "id": 4,
+      "image_id": 4,
+      "category_id": 1,
+      "bbox": [
+        284,
+        219,
+        72,
+        43
+      ],
+      "area": 3096,
+      "iscrowd": 0,
+      "segmentation": []
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "landmine",
+      "supercategory": "object"
+    }
+  ]
+}
