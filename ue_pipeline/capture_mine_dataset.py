@@ -5,6 +5,13 @@ Captures RGB images around one or more target objects and generates
 matching COCO-format bounding-box annotations, using UnrealCV's
 object_mask ground truth to find the visible extent of each object
 (handles partial occlusion, e.g. mines buried in grass).
+
+Objects are addressed by friendly name ("landmine_1", "landmine_2", ...)
+which is resolved to UnrealCV's actual internal object name via
+mine_name_map.json (generated inside the Editor by
+generate_mine_name_map.py). Re-run that generator whenever mines are
+added, moved, or deleted -- this script will pick up the new map on
+its next run.
 """
 
 import os
@@ -19,14 +26,14 @@ import unrealcv
 # Configuration
 # ---------------------------------------------------------------------------
 
-# One entry per object you want annotated. Add more UAIDs here to scale up.
-TARGET_OBJECTS = [
-    'StaticMeshActor_UAID_E0D55E495BCE99F802_1728220311',
-]
+NAME_MAP_PATH = r'M:\PyCharm_Projects\mine-detection\mine_name_map.json'
+
+# Which friendly names to capture. None = every mine in the map.
+TARGET_FRIENDLY_NAMES = None
 CATEGORY_NAME = 'landmine'
 
-RADIUS = 150.0   # cm horizontal distance to the object
-HEIGHT = 100.0   # cm above the object
+RADIUS = 40.0    # cm horizontal distance (very close to the mine)
+HEIGHT = 100.0   # cm above the object (high enough to get a top-down view)
 YAWS = (0, 90, 180, 270)
 
 CAMERA = 1  # Fusion Camera Actor - camera 0 has a known unrealcv bug (see project notes)
@@ -44,15 +51,29 @@ MASK_COLOR_TOLERANCE = 10  # allowed per-channel color distance when matching ma
 # Helpers
 # ---------------------------------------------------------------------------
 
-def get_object_location(client, obj_name):
-    resp = client.request(f'vget /object/{obj_name}/location')
+def load_name_map(path, friendly_filter=None):
+    with open(path, 'r') as f:
+        raw = json.load(f)
+    if friendly_filter:
+        raw = {k: v for k, v in raw.items() if k in friendly_filter}
+    # friendly_name -> internal_name (what we actually pass to vget/vset)
+    return {friendly: entry['internal_name'] for friendly, entry in raw.items()}
+
+
+def get_object_location(client, internal_name):
+    resp = client.request(f'vget /object/{internal_name}/location')
     return list(map(float, resp.split(' ')))
 
 
-def get_object_mask_color(client, obj_name):
-    """Returns the (r, g, b) color UnrealCV paints this object with in object_mask mode."""
-    resp = client.request(f'vget /object/{obj_name}/color')
-    nums = list(map(int, re.findall(r'\d+', resp)))
+def get_object_mask_color(client, internal_name):
+    """Returns the (r, g, b) color UnrealCV paints this object with in object_mask mode.
+
+    The raw response looks like '(R=55,G=120,B=200,A=255)', not plain
+    space-separated numbers, so pull out the digit groups instead of
+    splitting on whitespace.
+    """
+    resp = client.request(f'vget /object/{internal_name}/color')
+    nums = [int(n) for n in re.findall(r'\d+', resp)]
     r, g, b = nums[0], nums[1], nums[2]
     return (r, g, b)
 
@@ -76,6 +97,14 @@ def main():
     os.makedirs(IMG_DIR, exist_ok=True)
     os.makedirs(MASK_DIR, exist_ok=True)
 
+    name_map = load_name_map(NAME_MAP_PATH, TARGET_FRIENDLY_NAMES)
+    if not name_map:
+        raise RuntimeError(
+            f'No mines found in {NAME_MAP_PATH}. '
+            'Run generate_mine_name_map.py inside the Editor first.'
+        )
+    print(f'Loaded {len(name_map)} mine(s) from name map.')
+
     client = unrealcv.Client(('127.0.0.1', 9000))
     client.connect()
     if not client.isconnected():
@@ -91,12 +120,16 @@ def main():
     image_id = 0
     ann_id = 0
 
-    # Cache each object's mask color once up front
-    mask_colors = {obj: get_object_mask_color(client, obj) for obj in TARGET_OBJECTS}
+    # Cache each object's mask color once up front (keyed by friendly name)
+    mask_colors = {
+        friendly: get_object_mask_color(client, internal)
+        for friendly, internal in name_map.items()
+    }
 
-    for obj in TARGET_OBJECTS:
-        mx, my, mz = get_object_location(client, obj)
-        pitch = -math.degrees(math.atan2(HEIGHT, RADIUS))  # tilt down onto the object
+    for friendly, internal in name_map.items():
+        mx, my, mz = get_object_location(client, internal)
+        # Steep downward angle to look down at the ground
+        pitch = -math.degrees(math.atan2(HEIGHT, RADIUS))
 
         for yaw in YAWS:
             rad = math.radians(yaw)
@@ -108,8 +141,10 @@ def main():
             client.request(f'vset /camera/{CAMERA}/rotation {pitch:.2f} {yaw + 180} 0')
 
             image_id += 1
-            img_name = f'{obj}_{yaw:03d}.png'
-            mask_name = f'{obj}_{yaw:03d}_mask.png'
+            # Use the friendly name for all output filenames/labels --
+            # the ugly internal UAID name never has to appear in the dataset.
+            img_name = f'{friendly}_{yaw:03d}.png'
+            mask_name = f'{friendly}_{yaw:03d}_mask.png'
             img_path = os.path.join(IMG_DIR, img_name)
             mask_path = os.path.join(MASK_DIR, mask_name)
 
@@ -123,7 +158,7 @@ def main():
                 "height": IMG_HEIGHT,
             })
 
-            bbox = bbox_from_mask(mask_path, mask_colors[obj])
+            bbox = bbox_from_mask(mask_path, mask_colors[friendly])
             if bbox is not None:
                 x0, y0, x1, y1 = bbox
                 w, h = x1 - x0 + 1, y1 - y0 + 1
