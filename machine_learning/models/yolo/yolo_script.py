@@ -16,25 +16,25 @@ from ultralytics import YOLO
 # ---------------------------------------------------------------------------
 
 _THIS_FILE   = Path(__file__).resolve()
-# src/models/models/yolo/yolo_script.py
+# machine_learning/models/models/yolo/yolo_script.py
 #  ^[3]  ^[2]   ^[1]  ^[0] (filename)
 PROJECT_ROOT = _THIS_FILE.parents[4]          # …/mine-detection
 
 TRAINING_DATA_DIR = (
-    PROJECT_ROOT / "src" / "cut-pipeline" / "images" / "training_data_for_vision_model"
+    PROJECT_ROOT / "machine_learning" / "cut-pipeline" / "images" / "training_data_for_vision_model"
 )
 COCO_ANNOTATIONS  = (
-    PROJECT_ROOT / "src" / "cut-pipeline" / "images" / "coco_annotations" / "coco_annotations.json"
+    PROJECT_ROOT / "machine_learning" / "cut-pipeline" / "images" / "coco_annotations" / "coco_annotations.json"
 )
 # Ultralytics resolves labels by replacing 'images' with 'labels' in the path,
 # so this must mirror TRAINING_DATA_DIR with that substitution.
 LABELS_DIR = (
-    PROJECT_ROOT / "src" / "cut-pipeline" / "labels" / "training_data_for_vision_model"
+    PROJECT_ROOT / "machine_learning" / "cut-pipeline" / "labels" / "training_data_for_vision_model"
 )
 
-DATASET_YAML_PATH   = PROJECT_ROOT / "src" / "models" / "runs" / "dataset.yaml"
+DATASET_YAML_PATH   = PROJECT_ROOT / "machine_learning" / "models" / "runs" / "dataset.yaml"
 COMPILED_MODELS_DIR = PROJECT_ROOT / "compiled_models" / "yolo"
-RUNS_DIR            = str(PROJECT_ROOT / "src" / "models" / "runs")
+RUNS_DIR            = str(PROJECT_ROOT / "machine_learning" / "models" / "runs")
 
 
 # ---------------------------------------------------------------------------

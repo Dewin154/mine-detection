@@ -25,7 +25,7 @@ from PIL import Image
 import random
 
 
-_PIPE_DIR    = Path(__file__).resolve().parent          # ...\src\cut-pipeline
+_PIPE_DIR    = Path(__file__).resolve().parent          # ...\machine_learning\cut-pipeline
 PROJECT_ROOT = _PIPE_DIR.parent.parent                  # ...\mine-detection
 
 

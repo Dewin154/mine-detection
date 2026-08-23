@@ -8,7 +8,7 @@ import numpy as np
 # ─────────────────────────────────────────────────────────────────────────────
 
 _THIS_FILE   = Path(__file__).resolve()
-_PIPE_DIR    = _THIS_FILE.parent                    # …/mine-detection/src/cut-pipeline
+_PIPE_DIR    = _THIS_FILE.parent                    # …/mine-detection/machine_learning/cut-pipeline
 PROJECT_ROOT = _PIPE_DIR.parent.parent              # …/mine-detection
 
 DETECTOR_READY_DIR = _PIPE_DIR / "images" / "detector_ready"

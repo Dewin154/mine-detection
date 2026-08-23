@@ -24,15 +24,15 @@ REAL_IMAGES_DIR_SRC = Path("C:/Users/peter/Downloads/rec8/images/default") #Chan
 REAL_ANNOTATIONS    = Path("C:/Users/peter/Downloads/rec8/annotations/instances_default.json") #Change this
 
 # Mirrored inside the project so Ultralytics' images→labels substitution works
-REAL_EVAL_ROOT      = PROJECT_ROOT / "src" / "cut-pipeline" / "eval_real"
+REAL_EVAL_ROOT      = PROJECT_ROOT / "machine_learning" / "cut-pipeline" / "eval_real"
 REAL_IMAGES_DIR     = REAL_EVAL_ROOT / "images" / "default"
 REAL_LABELS_DIR     = REAL_EVAL_ROOT / "labels" / "default"
 
 # Model, YAML, results
 BEST_MODEL_PATH     = PROJECT_ROOT / "compiled_models" / "yolo" / "best.pt"
-EVAL_DATASET_YAML   = PROJECT_ROOT / "src" / "models" / "runs" / "eval_real_dataset.yaml"
-RUNS_DIR            = str(PROJECT_ROOT / "src" / "models" / "runs")
-EVAL_RESULTS_DIR    = PROJECT_ROOT / "src" / "models" / "runs" / "eval_real"
+EVAL_DATASET_YAML   = PROJECT_ROOT / "machine_learning" / "models" / "runs" / "eval_real_dataset.yaml"
+RUNS_DIR            = str(PROJECT_ROOT / "machine_learning" / "models" / "runs")
+EVAL_RESULTS_DIR    = PROJECT_ROOT / "machine_learning" / "models" / "runs" / "eval_real"
 
 
 # ---------------------------------------------------------------------------
@@ -268,7 +268,7 @@ def parse_args() -> argparse.Namespace:
         help=f"Path to trained model weights (default: {BEST_MODEL_PATH})",
     )
     p.add_argument(
-        "--images-dir-src",
+        "--images-dir-machine_learning",
         default=str(REAL_IMAGES_DIR_SRC),
         help=f"Source folder with real test images (default: {REAL_IMAGES_DIR_SRC})",
     )

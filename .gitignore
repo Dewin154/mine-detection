@@ -1,11 +1,11 @@
 /.idea
 /compiled_models
-/src/cut-pipeline/.idea
+/machine_learning/cut-pipeline/.idea
 /.venv1
 /data
 /checkpoints/landmine_synth2real_cut/web
-src/models/runs
-src/models/models/faster_cnn_DONT_USE/
-src/models/models/yolo/runs/detect/val-2/
-src/models/models/yolo/runs/detect/val/
-src/cut-pipeline/eval_real/
+machine_learning/models/runs
+machine_learning/models/models/faster_cnn_DONT_USE/
+machine_learning/models/models/yolo/runs/detect/val-2/
+machine_learning/models/models/yolo/runs/detect/val/
+machine_learning/cut-pipeline/eval_real/
